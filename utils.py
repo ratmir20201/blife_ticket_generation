@@ -1,7 +1,7 @@
 import os
 import shutil
 
-from config import LOGS_DIR
+from config import LOGS_DIR, SUKO_DIR
 
 
 def make_log_file(file_path: str, log_message: str):
@@ -13,6 +13,16 @@ def make_log_file(file_path: str, log_message: str):
 def clear_log_directory():
     for item in os.listdir(LOGS_DIR):
         item_path = os.path.join(LOGS_DIR, item)
+
+        if os.path.isfile(item_path) or os.path.islink(item_path):
+            os.remove(item_path)
+        elif os.path.isdir(item_path):
+            shutil.rmtree(item_path)
+
+
+def clear_suko_directory():
+    for item in os.listdir(SUKO_DIR):
+        item_path = os.path.join(SUKO_DIR, item)
 
         if os.path.isfile(item_path) or os.path.islink(item_path):
             os.remove(item_path)
