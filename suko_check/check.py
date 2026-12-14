@@ -11,8 +11,11 @@ from logger import logger
 SUKO_DIFF_SQL = """
 select DM_DATE, ACCOUNT_NUMBER, COLUMN_NAME, MART_VALUE, SUKO_VALUE, CUSTOMER_NAME 
 from sandbox.SUKO_DIFF_DEPOSITS_CURRENT_ACCOUNTS
-where LOAD_DATE = %s
-    and COLUMN_NAME is not null;
+where DM_DATE <= %s
+    and COLUMN_NAME is not null
+    and DM_DATE not between '2026-07-01' and '2026-07-03'
+    and LOAD_DATE = (select max(LOAD_DATE) from sandbox.SUKO_DIFF_DEPOSITS_CURRENT_ACCOUNTS)
+ORDER BY COLUMN_NAME;
 """
 
 
